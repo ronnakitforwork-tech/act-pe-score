@@ -74,6 +74,7 @@
       document.write(withViewport(html));
       document.close();
       if (r && r.title) document.title = r.title;
+      [].slice.call(document.querySelectorAll('link[rel~="icon"], link[rel="apple-touch-icon"], link[rel="shortcut icon"]')).forEach(function (x) { x.remove(); });
       ['icon', 'apple-touch-icon'].forEach(function (rel) { var l = document.createElement('link'); l.rel = rel; l.type = 'image/png'; l.href = 'favicon.png'; document.head.appendChild(l); });
       document.addEventListener('click', function (ev) {
         var a = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null;
